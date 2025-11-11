@@ -1,0 +1,94 @@
+<script type="text/javascript">
+    let coinNumberDisplay = document.querySelector('.number-container p')
+    let coinIcon = document.querySelector('.coin-container .img-container')
+    let multiBtn = document.querySelector('.add-rate')
+    let coinNumber
+    let animateNumber = '+1'
+    let sync
+
+    function makeNumberHuman(number) {
+        number = number.toLocaleString('en-US')
+        coinNumberDisplay.innerText = number
+
+    }
+
+    function increaseNumber() {
+        coinNumber += Number(animateNumber[1])
+        makeNumberHuman(coinNumber)
+    }
+
+    function createAnimateNumber(x, y) {
+        let element = document.createElement('div')
+        element.classList.add('clicker-number')
+        element.innerText = animateNumber
+        element.style.left = `${x}px`
+        element.style.top = `${y}px`
+        coinIcon.parentElement.appendChild(element)
+        element.addEventListener('animationend', () => {
+            element.remove()
+        })
+    }
+
+    async function DidMount() {
+        coinNumber = {{ coin }}
+        makeNumberHuman(coinNumber)
+        sync = true
+    }
+
+    function timer(duration) {
+        let min = Math.floor(duration / 60).toString().padStart(2, '0')
+        let sec = Math.floor(duration % 60).toString().padStart(2, '0')
+        let ho = Math.floor(duration / 3600).toString().padStart(2, '0')
+        multiBtn.children[1].innerText = `${ho}:${min}:${sec}`
+    }
+
+    async function syncData() {
+        if (!sync) {
+            let data = new FormData()
+            data.append('coin', coinNumber)
+            await fetch('{% url 'app:home' chat_id %}', {
+                method: 'POST', headers: {'X-Requested-With': 'XMLHttpRequest'}, body:data
+            }).then(res => res.json()).then(res => {
+                if (res['status'] === 'ok') {
+                    sync = true
+                }
+            })
+        }
+    }
+
+    coinIcon.addEventListener('click', e => {
+        let x = e.clientX - coinIcon.parentElement.getBoundingClientRect().left
+        let y = e.clientY - coinIcon.parentElement.getBoundingClientRect().top - 10
+        increaseNumber()
+        createAnimateNumber(x, y)
+        sync = false
+    })
+    multiBtn.addEventListener('click', () => {
+        if (!multiBtn.children[0].classList.contains('show')) {
+            return
+        }
+        multiBtn.children[0].classList.remove('show')
+        multiBtn.children[1].classList.add('show')
+        animateNumber = '+2'
+        let duration = 60
+        timer(duration)
+        const timerInterval = setInterval(() => {
+                if (duration <= 0) {
+                    multiBtn.children[0].classList.add('show')
+                    multiBtn.children[1].classList.remove('show')
+                    animateNumber = '+1'
+                    clearInterval(timerInterval)
+                }
+                duration -= 1
+                timer(duration)
+            },
+            1000)
+    })
+    window.addEventListener('load', () => {
+        DidMount()
+        setInterval(() => {
+            syncData()
+        }, 3000)
+    })
+
+</script>

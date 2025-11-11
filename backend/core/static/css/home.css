@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 350px;
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #D8A6FF 0%, #AD95BF 55%, #826399 100%);
+    margin: 0 auto;
+    position: relative;
+}
+
+.circle-one {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 100%;
+
+    & circle {
+        fill: rgba(255, 251, 251, 0.28);
+    }
+}
+
+.circle-two {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+
+    & circle {
+        fill: rgba(255, 251, 251, 0.28);
+    }
+}
+
+.coin-container {
+    width: 100%;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 40px;
+    cursor: pointer;
+    position: relative;
+
+}
+
+.clicker-number {
+    position: absolute;
+    animation: clicker-number 1.5s linear forwards;
+    font-size: 1.1rem;
+    user-select: none;
+    transform: translate(-50%, -50%);
+    left: 0;
+}
+
+.coin-container .img-container {
+    width: 180px;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.48);
+
+
+    & img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+}
+
+.number-container {
+    display: flex;
+    height: 100px;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: 500;
+}
+
+.add-rate {
+    width: 80px;
+    height: 40px;
+    background-color: #7D0068;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 180px auto;
+    border-radius: 5px;
+    transition: all 0.2s linear;
+    cursor: pointer;
+    position: relative;
+    z-index: 50;
+}
+
+.add-rate p {
+    display: none;
+    color: white;
+    user-select: none;
+
+    &.show {
+        display: block;
+    }
+}
+
+.add-rate .number {
+    font-size: 1.1rem;
+}
+
+.add-rate .timer {
+    font-size: 0.9rem;
+}
+
+@keyframes clicker-number {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%,-50%) translateY(-25px);
+        opacity: 0;
+    }
+
+}

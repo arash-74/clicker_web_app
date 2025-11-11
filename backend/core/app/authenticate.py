@@ -1,0 +1,24 @@
+from app.models import User
+
+
+class CustomBackEnd:
+    def authenticate(self, request, username: str, password=None):
+        try:
+            if username.isdigit():
+                user = User.objects.get(chat_id=username)
+                return user
+            if username != 'admin':
+                return None
+            user = User.objects.get(username=username)
+            print(user.check_password(password))
+            if user.check_password(password):
+                return user
+            return None
+        except User.DoesNotExist:
+            return None
+
+    def get_user(self, user_id):
+        try:
+            return User.objects.get(id=user_id)
+        except User.DoesNotExist:
+            return None

@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+        <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+    <title>A Coin</title>
+</head>
+<body>
+<div class="container">
+    <svg width="400" height="400" class="circle-one">
+        <circle r="200" cx="300" cy="50" fill=""></circle>
+    </svg>
+    <svg width="200" height="200" class="circle-two">
+        <circle r="100" cx="0" cy="150" fill=""></circle>
+    </svg>
+    <div class="number-container">
+        <p></p>
+    </div>
+    <div class="coin-container">
+        <div class="img-container">
+            <img src="{% static 'img/Screenshot_20251107_141111_Samsung Internet-modified.png' %}">
+        </div>
+    </div>
+    <div class="add-rate">
+        <p class="number show">x2</p>
+        <p class="timer">00:01:00</p>
+    </div>
+</div>
+{% include 'js/home.js.html' %}
+</body>
+</html>
